@@ -1,0 +1,20 @@
+# infra/gcp/cloud-run-service.yaml
+# This is a declarative file for deploying the ML service to Google Cloud Run.
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: ml-service
+  annotations:
+    run.googleapis.com/launch-stage: BETA
+spec:
+  template:
+    spec:
+      containers:
+        - image: gcr.io/your-gcp-project-id/ml-service # Replace with your image URI from GCR
+          ports:
+            - name: http1
+              containerPort: 8000
+          resources:
+            limits:
+              cpu: 1000m
+              memory: 512Mi

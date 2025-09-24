@@ -1,0 +1,10 @@
+{
+  "name": "ml-service",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload",
+    "train:scorer": "python training/train_scorer.py",
+    "train:fraud": "python training/train_fraud_detector.py"
+  }
+}

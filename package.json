@@ -1,0 +1,25 @@
+{
+  "name": "ai-financial-inclusion-agent-sih",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A monorepo for the AI Financial Inclusion Agent project for SIH.",
+  "scripts": {
+    "dev": "pnpm --parallel --stream dev",
+    "start": "pnpm --parallel --stream start",
+    "build": "pnpm -r build",
+    "start:api": "pnpm --filter api-service start:dev",
+    "start:ml": "pnpm --filter ml-service start",
+    "start:webapp": "pnpm --filter webapp dev",
+    "train:ml": "pnpm --filter ml-service train:scorer && pnpm --filter ml-service train:fraud",
+    "index:rag": "pnpm --filter rag-indexer start"
+  },
+  "keywords": [
+    "sih",
+    "ai",
+    "fintech",
+    "monorepo"
+  ],
+  "author": "SIH Team",
+  "license": "ISC",
+  "packageManager": "pnpm@8.6.0"
+}

@@ -1,0 +1,16 @@
+# infra/gcp/app.yaml
+# Configuration for deploying the NestJS backend to Google App Engine.
+runtime: nodejs18
+instance_class: F1
+
+# Environment variables for your NestJS app
+env_variables:
+  NODE_ENV: 'production'
+  API_PORT: 8081
+  # It's recommended to use Secret Manager for sensitive variables like API keys and DB URLs.
+  # DATABASE_URL: "projects/YOUR_PROJECT_ID/secrets/DATABASE_URL/versions/latest"
+  # GEMINI_API_KEY: "projects/YOUR_PROJECT_ID/secrets/GEMINI_API_KEY/versions/latest"
+
+handlers:
+  - url: /.*
+    script: auto

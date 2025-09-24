@@ -1,0 +1,57 @@
+version: '3.8'
+
+services:
+  # 1. API Service (NestJS Backend)
+  api-service:
+    build:
+      context: ./packages/2-api-service
+      dockerfile: Dockerfile
+    container_name: api-service
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    volumes:
+      - ./packages/2-api-service:/app
+      - /app/node_modules # Anonymous volume to prevent host node_modules from overwriting container's
+    command: pnpm run start:dev
+    depends_on:
+      - ml-service
+    networks:
+      - financial_agent_network
+
+  # 2. ML Service (FastAPI)
+  ml-service:
+    build:
+      context: ./packages/3-ml-service
+      dockerfile: Dockerfile
+    container_name: ml-service
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    volumes:
+      - ./packages/3-ml-service:/app
+    networks:
+      - financial_agent_network
+
+  # 3. Webapp (React Frontend)
+  # For development, it's often easier to run the React app directly on the host.
+  # This service is defined for completeness or for a production-like setup.
+  webapp:
+    build:
+      context: ./packages/1-webapp
+      dockerfile: Dockerfile
+    container_name: webapp
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_API_BASE_URL=http://api-service:3000/api
+    depends_on:
+      - api-service
+    networks:
+      - financial_agent_network
+
+networks:
+  financial_agent_network:
+    driver: bridge

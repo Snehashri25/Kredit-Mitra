@@ -1,0 +1,5 @@
+langchain
+langchain-google-genai
+pgvector
+psycopg2-binary
+ unstructured # For document loading

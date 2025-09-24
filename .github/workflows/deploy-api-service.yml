@@ -1,0 +1,34 @@
+# .github/workflows/deploy-api-service.yml
+name: Deploy API Service to GCP App Engine
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'packages/2-api-service/**'
+
+jobs:
+  deploy:
+    name: Deploy API Service
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Authenticate with Google Cloud
+        uses: 'google-github-actions/auth@v2'
+        with:
+          credentials_json: '${{ secrets.GCP_SA_KEY }}'
+
+      - name: Set up Cloud SDK
+        uses: 'google-github-actions/setup-gcloud@v2'
+
+      - name: Deploy to App Engine
+        run: |
+          # The app.yaml for deployment should ideally be in the service's root
+          # We'll copy the central one for the deployment step
+          cp infra/gcp/app.yaml packages/2-api-service/app.yaml
+          cd packages/2-api-service
+          gcloud app deploy --quiet --project=${{ secrets.GCP_PROJECT_ID }}

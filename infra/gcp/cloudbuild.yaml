@@ -1,0 +1,32 @@
+# infra/gcp/cloudbuild.yaml
+# This file defines the build steps for Google Cloud Build.
+# It can be used to build and push Docker images for our services.
+
+steps:
+  # Step 1: Build and push the ML Service image
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - 'build'
+      - '-t'
+      - '${_REGION}-docker.pkg.dev/$PROJECT_ID/ml-service/ml-service:latest'
+      - './packages/3-ml-service'
+    id: 'BuildMLService'
+
+  # Step 2: Build and push the API Service image
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - 'build'
+      - '-t'
+      - '${_REGION}-docker.pkg.dev/$PROJECT_ID/api-service/api-service:latest'
+      - './packages/2-api-service'
+    id: 'BuildAPIService'
+
+# Push the images to Google Artifact Registry
+images:
+  - '${_REGION}-docker.pkg.dev/$PROJECT_ID/ml-service/ml-service:latest'
+  - '${_REGION}-docker.pkg.dev/$PROJECT_ID/api-service/api-service:latest'
+
+# Substitution variables can be passed at runtime
+# e.g., gcloud builds submit --config infra/gcp/cloudbuild.yaml --substitutions=_REGION=asia-south1 .
+substitutions:
+  _REGION: 'asia-south1'

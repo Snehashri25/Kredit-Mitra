@@ -1,0 +1,9 @@
+years_in_business,avg_monthly_profit,uses_digital_payments,sim_age_days,utility_bills_paid_last_6m,defaulted
+1,8000,true,300,4,1
+5,25000,true,1500,6,0
+2,12000,false,400,5,0
+10,50000,true,3000,6,0
+3,15000,true,800,6,0
+1,4000,false,150,2,1
+8,35000,true,2000,6,0
+4,18000,false,900,5,0

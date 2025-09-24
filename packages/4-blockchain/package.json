@@ -1,0 +1,9 @@
+{
+  "name": "blockchain-module",
+  "version": "1.0.0",
+  "description": "Hyperledger Fabric module for the SIH project",
+  "private": true,
+  "scripts": {
+    "build": "pnpm --filter \"./chaincode/**\" build"
+  }
+}
